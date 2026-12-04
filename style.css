@@ -41,8 +41,9 @@ body * { /* * É o seletor universal, ou seja, pega todos elementos do body */
 }
 
 #container{ /* Para selecionarmos um elemento que tenha um id, identificamos ele com # | A div por padrão é um elemento com display block (Ocupa toda largura disponível)*/
-    width: 360px; /* Largura */
+    width: 100%; /* Largura */
     /* Sem altura fixa, ela vai se ajustando conforme for inserindo elementos na div */
+    max-width: 588px; /* O máximo que a largura chegará */
 
     /* Shorthand do Margin (Aplica-se igual para o padding) */
     /* 1 PROPRIEDADE: margin: ↑↓←→ */
