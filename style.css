@@ -1,0 +1,175 @@
+* { 
+    margin: 0; /* Retira todos margins que o navegador coloca */
+    padding: 0; /* Retira todos paddings que o navegador coloca */
+    box-sizing: border-box; /* A medida de tamanho da caixa será medida a partir da borda dela */
+}
+
+:root {
+    --text-color: white; /* Declaração de variaveis em css */
+    --bg-url: url('./assets/bg-mobile.jpg');
+    --stroke-color: rgba(255, 255, 255, 0.5);
+    --surface-color: rgba(255, 255, 255, 0.1);
+    --surface-color-hover: rgba(255, 255, 255, 0.05);
+    --highlight-color: rgba(255, 255, 255, 0.2);
+    --switch-bg-url: url(./assets/moon-stars.svg);
+} 
+
+.light {
+    --text-color: black;
+    --bg-url: url('./assets/bg-mobile-light.jpg');
+    --stroke-color: rgba(0, 0, 0, 0.5);
+    --surface-color: rgba(0, 0, 0, 0.05);
+    --surface-color-hover: rgba(0, 0, 0, 0.02);
+    --highlight-color: rgba(0, 0, 0, 0.1);
+    --switch-bg-url: url(./assets/sun.svg);
+}
+
+body {
+    /* background-image: url(./assets/bg-mobile.jpg); Adiciona uma imagem ao fundo da página */
+    /* background-repeat: no-repeat; Por padrão a imagem do background se repete, colocamos no-repeat para que não se repita */
+    /* background-position: top center; Nós posicionamos a imagem no topo da página e no centro */
+    /* background-size: cover; O tamanho da imagem irá cobrir(cover) toda a página */
+
+    /* Podemos agrupar tudo isso em uma unica propriedade (Shorthand) */
+    /* backgorund: color image repeat position/size */
+    background: var(--bg-url) no-repeat top center/cover;
+}
+
+body * { /* * É o seletor universal, ou seja, pega todos elementos do body */
+    font-family: 'Inter', sans-serif; /* Estilo da fonte */
+    color: var(--text-color); /* Cor da fonte */
+}
+
+#container{ /* Para selecionarmos um elemento que tenha um id, identificamos ele com # | A div por padrão é um elemento com display block (Ocupa toda largura disponível)*/
+    width: 360px; /* Largura */
+    /* Sem altura fixa, ela vai se ajustando conforme for inserindo elementos na div */
+
+    /* Shorthand do Margin (Aplica-se igual para o padding) */
+    /* 1 PROPRIEDADE: margin: ↑↓←→ */
+    /* 2 PROPRIEDADES: margin: ↑↓  ←→ */
+    /* 3 PROPRIEDADES: margin: ↑  ←→  ↓ */
+    /* 4 PROPRIEDADES: margin: ↑  →  ↓  ← */
+    margin: 56px auto 0px; /* Auto: calcula a margem da esquerda e da direita do elemento para dividir igualmente | Aplica auto para as quatro direções da div */
+    padding: 0 24px;
+}
+
+#profile{
+    text-align: center; /* Alinha os elementos filho ao centro */
+    padding: 24px; /* Adiciona um preenchimento interno nas quatro direções da caixa */
+}
+
+#profile img{ /* Procura a imagem dentro do #profile | A img por padrão é um elemento com display inline*/
+    width: 112px; /* Largura, por padrão a altura da imagem já se ajusta */
+    border-radius: 50%; /* Arredonda as bordas do elemento. 50% Deixa um círculo exato */
+}
+
+#profile p{
+    font-weight: 500; /* Espessura */
+    line-height: 42px; /* Altura da linha */
+}
+
+#switch{
+    position: relative; /* O position absolute sera relativo ao elemento pai, que nesse caso é a diva com id switch */
+    width: 64px;
+
+    margin: 0 auto;
+    margin: 4px auto;
+}
+
+/* SWITCH */
+#switch button{
+    width: 32px;
+    height: 32px;
+    background: white var(--switch-bg-url) no-repeat center;
+    border: 0;
+    border-radius: 50%;
+
+    position: absolute; /* Quando o posicionamento do elemento é absoluto, ele vai ser trabalhado em camadas */
+    top: 50%; /* Coloca o elemento 50% do topo do elemento pai */
+    left: 0;
+    z-index: 1; /* Define a camada que o elemento vai estar */
+    transform: translateY(-50%); /* 50% do elemento fica para fora (superior) do elemento pai */
+}
+
+.light #switch button{
+    right: 0;
+    left: initial;
+}
+
+#switch span{
+    display: block;
+    width: 64px;
+    height: 24px;
+    background: var(--surface-color);
+    border: 1px solid var(--stroke-color);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: 9999px;
+}
+
+/* LISTA */
+ul {
+    list-style: none; /* Retira o estilo da lista */
+
+    display: flex; /* Deixa os elementos filho um ao lado do outro, flexível */
+    flex-direction: column; /* Define a direção do display, por padrão o display deixa em linha (row) */
+    gap: 16px; /* Define um espaçamento entre os elementos filho */
+
+    padding: 24px 0;
+}
+
+ul li a{
+    display: flex; /* Deixa os elementos filho um ao lado do outro, flexível */
+    align-items: center; /* Alinha o item verticalmente no elemento */
+    justify-content: center; /* Alinha o item horizontalmente no elemento */
+    
+    padding: 16px 24px;
+
+    background: var(--surface-color); /* Define uma cor rgba para o fundo, o 0.1 refere-se a opacidade dessa cor */
+    border: 1px solid var(--stroke-color);
+    border-radius: 8px;
+    
+    backdrop-filter: blur(4px); /* Coloca um embaçado no fundo do elemento */
+    -webkit-backdrop-filter: blur(4px); /* Algumas versões de navegadores precisam do prefixo -webkit para que essa propriedade funcione */
+
+    text-decoration: none; /* Tira qualquer decoração do texto */
+    font-weight: 500;
+
+    transition: background 0.2s; /* Serve para transicionar, primeiro seleciona a propriedade que quer transicionar e depois a duração */
+}
+
+ul li a:hover{ /* O hover aplica as propriedades quando o mouse passar pelo elemento, conhecido como pseudo-selector */
+    background: var(--surface-color-hover); /* Define uma cor rgba para o fundo, o 0.1 refere-se a opacidade dessa cor */
+    border: 1.5px solid var(--text-color);
+}
+
+/* SOCIAL LINKS */
+#social-links{
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+
+    padding: 24px 0;
+
+    font-size: 24px;
+}
+
+#social-links a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+#social-links a:hover{
+    background: var(--highlight-color);
+}
+
+footer{
+    padding: 24px 0;
+    text-align: center;
+    font-size: 14px;
+}
