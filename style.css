@@ -92,11 +92,16 @@ body * { /* * É o seletor universal, ou seja, pega todos elementos do body */
     left: 0;
     z-index: 1; /* Define a camada que o elemento vai estar */
     transform: translateY(-50%); /* 50% do elemento fica para fora (superior) do elemento pai */
+
+    animation: slide-back 0.2s;
 }
 
 .light #switch button{
-    right: 0;
-    left: initial;
+    animation: slide-in 0.2s forwards; /* Aplica a animação slide-in com 0.4s de duração e aplica as propriedades que estão no "to" da animação */
+}
+
+#switch button:hover{
+    outline: 8px solid var(--highlight-color); /* Cria uma linha externa para fora do elemento */
 }
 
 #switch span{
@@ -185,5 +190,24 @@ footer{
 
     .light {
         --bg-url: url(./assets/bg-desktop-light.jpg);
+    }
+}
+
+/*  */
+@keyframes slide-in { /* Cria animações (slide-in é um nome de nossa escolha) */
+    from { /* De */
+        left: 0;
+    }
+    to { /* Para */
+        left: 50%
+    }
+}
+
+@keyframes slide-back {
+    from{
+        left: 50%;
+    }
+    to{
+        left: 0;
     }
 }
